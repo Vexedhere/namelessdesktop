@@ -319,3 +319,5 @@ html[data-theme="paper"] #root .text-zinc-300, html[data-theme="paper"] #root .t
 html[data-theme="arctic"] #root .text-zinc-300, html[data-theme="arctic"] #root .text-zinc-400 { color:var(--theme-muted)!important; }
 html[data-theme="paper"] #root [class*="border-white/"], html[data-theme="arctic"] #root [class*="border-white/"] { border-color:var(--theme-line)!important; }
 @media (prefers-reduced-motion: reduce) { #root, #root * { transition-duration:.01ms!important; } }
+
+/* CI packaging validation after renderer organization. */
