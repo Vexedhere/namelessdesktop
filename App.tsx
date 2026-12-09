@@ -184,6 +184,8 @@ export default function App() {
   const [responseFlash, setResponseFlash] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [stormTrigger, setStormTrigger] = useState(0);
+  const [responsePulse, setResponsePulse] = useState(0);
+  const [completionToast, setCompletionToast] = useState<{ title: string; body: string } | null>(null);
   const [responsePulse, setResponsePulse] = useState(false);
   const [toast, setToast] = useState<ToastNotice | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -200,6 +202,12 @@ export default function App() {
   const composerRef = useRef<HTMLTextAreaElement | null>(null);
 
   const isElectron = isElectronRuntime();
+
+  useEffect(() => {
+    if (!completionToast) return;
+    const timeout = window.setTimeout(() => setCompletionToast(null), 4200);
+    return () => window.clearTimeout(timeout);
+  }, [completionToast]);
 
   // Persist settings & apply accent theme attribute
   useEffect(() => {
@@ -1372,6 +1380,47 @@ export default function App() {
       </div>
 
       <ToastStack toast={toast} onDismiss={() => setToast(null)} />
+
+      {/* Completion light: a brief ambient sweep after a successful AI response. */}
+      <AnimatePresence>
+        {responsePulse > 0 && (
+          <motion.div
+            key={responsePulse}
+            initial={{ opacity: 0, scaleX: 0.55 }}
+            animate={{ opacity: [0, 0.9, 0], scaleX: [0.55, 1, 1.08] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.25, ease: 'easeOut' }}
+            className="response-complete-light pointer-events-none fixed inset-x-[12%] top-0 z-[80] h-[3px] origin-center rounded-full"
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
+
+      {/* In-app completion notification */}
+      <AnimatePresence>
+        {completionToast && (
+          <motion.div
+            initial={{ opacity: 0, y: -16, x: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+            role="status"
+            aria-live="polite"
+            className="desktop-toast fixed right-5 top-5 z-[100] flex w-[min(360px,calc(100vw-2.5rem))] gap-3 rounded-2xl border px-4 py-3.5 shadow-2xl backdrop-blur-2xl"
+          >
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]">
+              <AudioLines className="h-4 w-4" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-[var(--theme-text,#f2f4f8)]">{completionToast.title}</span>
+              <span className="mt-1 block text-xs leading-relaxed text-[var(--theme-muted,#9297a5)]">{completionToast.body}</span>
+            </span>
+            <button type="button" onClick={() => setCompletionToast(null)} aria-label="Dismiss notification" className="self-start rounded-md p-1 text-zinc-400 transition hover:bg-white/10 hover:text-white">
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Full Settings Modal */}
       <SettingsModal
