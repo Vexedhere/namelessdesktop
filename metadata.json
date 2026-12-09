@@ -1,0 +1,6 @@
+{
+  "name": "NamelessAI Desktop",
+  "description": "JARVIS-inspired Windows desktop AI assistant by Nameless Labs with streaming Gemini intelligence, interactive particle ambiance, voice orb, and permission-gated computer controls.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

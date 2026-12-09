@@ -1,0 +1,43 @@
+appId: net.namelesslabs.namelessai.desktop
+productName: NamelessAI
+copyright: Copyright © 2026 Nameless Labs
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**/*
+  - assets/**/*
+  - package.json
+extraResources:
+  - from: ../dist
+    to: web
+    filter:
+      - "**/*"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+  icon: assets/icon.ico
+  publisherName: Nameless Labs
+  requestedExecutionLevel: asInvoker
+nsis:
+  artifactName: NamelessAI-Setup.exe
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: NamelessAI
+  uninstallDisplayName: NamelessAI Desktop
+  deleteAppDataOnUninstall: false
+zip:
+  artifactName: NamelessAI-Desktop.zip
+publish:
+  provider: github
+  owner: Vexedhere
+  repo: namelessai
+  releaseType: release
