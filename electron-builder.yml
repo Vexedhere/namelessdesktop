@@ -34,8 +34,3 @@ nsis:
   deleteAppDataOnUninstall: false
 zip:
   artifactName: NamelessAI-Desktop.zip
-publish:
-  provider: github
-  owner: Vexedhere
-  repo: namelessdesktop
-  releaseType: release
