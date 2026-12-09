@@ -3,6 +3,7 @@ productName: NamelessAI
 copyright: Copyright © 2026 Nameless Labs
 directories:
   output: release
+artifactName: NamelessAI-Desktop.zip
 files:
   - dist/**/*
   - assets/**/*
@@ -12,13 +13,6 @@ extraResources:
     to: web
     filter:
       - "**/*"
-win:
-  target:
-    - nsis
-    - zip
-  artifactName: NamelessAI-Desktop.zip
-  publisherName: Nameless Labs
-  requestedExecutionLevel: asInvoker
 nsis:
   artifactName: NamelessAI-Setup.exe
   oneClick: false
