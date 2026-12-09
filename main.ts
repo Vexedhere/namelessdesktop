@@ -146,7 +146,7 @@ function resolveRendererEntry(): { mode: 'url' | 'file'; target: string } {
   if (app.isPackaged && fs.existsSync(bundledIndex)) {
     return { mode: 'file', target: bundledIndex };
   }
-  const localDistIndex = path.join(__dirname, '..', '..', 'dist', 'index.html');
+  const localDistIndex = path.join(__dirname, '..', 'renderer-dist', 'index.html');
   if (fs.existsSync(localDistIndex)) {
     return { mode: 'file', target: localDistIndex };
   }
