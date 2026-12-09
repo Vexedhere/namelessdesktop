@@ -1,6 +1,6 @@
 export type AssistantModelId = 'gemini-4-hydrogen' | 'gemini-3.1-flash-lite';
 export type ReasoningLevel = 'LOW' | 'MEDIUM' | 'HIGH';
-export type AccentTheme = 'violet' | 'sapphire' | 'ice';
+export type AccentTheme = 'violet' | 'sapphire' | 'ice' | 'emerald' | 'crimson' | 'amber' | 'rose' | 'cyan' | 'nord' | 'midnight' | 'paper' | 'mono';
 export type DesktopThemeId = 'obsidian' | 'midnight' | 'graphite' | 'paper' | 'arctic' | 'cyberpunk' | 'emerald' | 'rose' | 'amber' | 'ocean' | 'amethyst' | 'crimson' | 'mono' | 'sunset' | 'forest';
 export type ResponseTone = 'concise' | 'balanced' | 'technical' | 'executive';
 
