@@ -162,6 +162,7 @@ const STARTER_PROMPTS = [
   },
 ];
 
+// Renderer entrypoint for the organized NamelessAI desktop workspace.
 export default function App() {
   const [settings, setSettings] = useState<AppSettings>(loadInitialSettings);
   const [conversations, setConversations] = useState<Conversation[]>(
