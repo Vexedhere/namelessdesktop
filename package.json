@@ -11,9 +11,9 @@
     "build:electron": "tsc -p tsconfig.electron.json",
     "build": "npm run build:web && npm run build:electron",
     "start": "npm run build && electron .",
-    "dist:win": "npm run build && electron-builder --config electron-builder.yml --win nsis zip --x64",
-    "dist:nsis": "npm run build && electron-builder --config electron-builder.yml --win nsis --x64",
-    "dist:zip": "npm run build && electron-builder --config electron-builder.yml --win zip --x64"
+    "dist:win": "npm run build && electron-builder --config electron-builder.yml --win nsis zip --x64 --publish never",
+    "dist:nsis": "npm run build && electron-builder --config electron-builder.yml --win nsis --x64 --publish never",
+    "dist:zip": "npm run build && electron-builder --config electron-builder.yml --win zip --x64 --publish never"
   },
   "dependencies": {
     "electron-updater": "^6.3.9",
