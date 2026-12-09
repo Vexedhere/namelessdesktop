@@ -24,6 +24,7 @@ import {
   APP_ICON_PATH,
   APP_VERSION,
   type AccentTheme,
+  type DesktopThemeId,
   type AllowlistedAppId,
   type AppSettings,
   type AssistantModelId,
@@ -433,7 +434,29 @@ export function SettingsModal({
 
             {activeSection === 'appearance' && (
               <div className="space-y-4">
-                <div>
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-medium text-zinc-300">Desktop Theme</label>
+                    <p className="mt-1 text-xs text-zinc-500">15 complete palettes · saved automatically</p>
+                    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      {([
+                        ['obsidian','Obsidian','#101116','#8b7cff'],['midnight','Midnight','#080d1c','#648cff'],['graphite','Graphite','#202124','#a1a1aa'],
+                        ['paper','Paper','#f4f1e9','#8b6b43'],['arctic','Arctic','#eaf2f8','#397bb8'],['cyberpunk','Cyberpunk','#140d20','#f04ee8'],
+                        ['emerald','Emerald','#0b1714','#43d6a1'],['rose','Rose Quartz','#1d1118','#f28ab2'],['amber','Amber Glow','#1b150b','#e8ad4d'],
+                        ['ocean','Deep Ocean','#071722','#39b8d4'],['amethyst','Amethyst','#171027','#b18cff'],['crimson','Crimson','#1b0c11','#ef5365'],
+                        ['mono','Monochrome','#111111','#dddddd'],['sunset','Sunset','#211018','#ff956c'],['forest','Forest','#101910','#8ebd73'],
+                      ] as Array<[DesktopThemeId,string,string,string]>).map(([id,name,bg,accent]) => (
+                        <button key={id} type="button" onClick={() => onUpdateSettings({uiTheme:id})}
+                          aria-pressed={(settings.uiTheme || 'obsidian') === id}
+                          className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs transition-all ${(settings.uiTheme || 'obsidian') === id ? 'border-white/40 bg-white/[0.09] text-white shadow-[0_0_18px_var(--accent-glow)]' : 'border-white/[0.08] bg-[#101116] text-zinc-400 hover:border-white/20 hover:text-white'}`}>
+                          <span className="flex h-5 w-5 shrink-0 overflow-hidden rounded-md border border-white/15">
+                            <span className="h-full w-1/2" style={{background:bg}}/><span className="h-full w-1/2" style={{background:accent}}/>
+                          </span><span>{name}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="border-t border-white/[0.07] pt-4">
                   <label className="block text-xs font-medium text-zinc-300">
                     Accent Lighting
                   </label>
@@ -462,6 +485,7 @@ export function SettingsModal({
                         <span>{theme.name}</span>
                       </button>
                     ))}
+                  </div>
                   </div>
                 </div>
 

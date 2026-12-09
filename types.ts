@@ -1,6 +1,7 @@
 export type AssistantModelId = 'gemini-4-hydrogen' | 'gemini-3.1-flash-lite';
 export type ReasoningLevel = 'LOW' | 'MEDIUM' | 'HIGH';
 export type AccentTheme = 'violet' | 'sapphire' | 'ice';
+export type DesktopThemeId = 'obsidian' | 'midnight' | 'graphite' | 'paper' | 'arctic' | 'cyberpunk' | 'emerald' | 'rose' | 'amber' | 'ocean' | 'amethyst' | 'crimson' | 'mono' | 'sunset' | 'forest';
 export type ResponseTone = 'concise' | 'balanced' | 'technical' | 'executive';
 
 export type AllowlistedAppId =
@@ -42,6 +43,7 @@ export interface AppSettings {
   responseStormEnabled: boolean;
   reducedMotionOverride: boolean;
   accentTheme: AccentTheme;
+  uiTheme: DesktopThemeId;
   compactDensity: boolean;
   // AI Model
   model: AssistantModelId;
@@ -225,6 +227,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   responseStormEnabled: true,
   reducedMotionOverride: false,
   accentTheme: 'violet',
+  uiTheme: 'obsidian',
   compactDensity: false,
   model: 'gemini-4-hydrogen',
   reasoningLevel: 'MEDIUM',

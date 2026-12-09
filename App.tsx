@@ -204,6 +204,7 @@ export default function App() {
       // Ignore quota issues
     }
     document.documentElement.setAttribute('data-accent', settings.accentTheme);
+    document.documentElement.setAttribute('data-theme', settings.uiTheme || 'obsidian');
   }, [settings]);
 
   // Persist conversations (strip large raw base64 blobs from localStorage to stay clean)
