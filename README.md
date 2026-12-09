@@ -31,6 +31,8 @@ npm install
 npm run dev
 ```
 
+This starts the Express API with the Vite renderer middleware. Use `npm run dev:web` only when you need the renderer by itself.
+
 For the native Electron shell:
 
 ```bash
@@ -50,7 +52,7 @@ Artifacts are written to `release/`:
 
 ## UI features
 
-- 12 selectable themes, saved with the user's settings
+- 15 selectable desktop themes, saved with the user's settings
 - Ambient particles with optional cursor response
 - Completion lighting pulse and animated in-app notifications
 - Chat, voice orb, streaming responses, file attachments, and permission cards
