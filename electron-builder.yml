@@ -14,12 +14,9 @@ extraResources:
       - "**/*"
 win:
   target:
-    - target: nsis
-      arch:
-        - x64
-    - target: zip
-      arch:
-        - x64
+    - nsis
+    - zip
+  artifactName: NamelessAI-Desktop.zip
   publisherName: Nameless Labs
   requestedExecutionLevel: asInvoker
 nsis:
@@ -32,5 +29,3 @@ nsis:
   shortcutName: NamelessAI
   uninstallDisplayName: NamelessAI Desktop
   deleteAppDataOnUninstall: false
-zip:
-  artifactName: NamelessAI-Desktop.zip
