@@ -33,6 +33,15 @@ const ACCENT_RGB: Record<AccentTheme, { primary: string; secondary: string }> = 
   violet: { primary: '124, 108, 246', secondary: '91, 141, 239' },
   sapphire: { primary: '91, 141, 239', secondary: '56, 189, 248' },
   ice: { primary: '147, 197, 253', secondary: '196, 181, 253' },
+  emerald: { primary: '52, 211, 153', secondary: '45, 212, 191' },
+  crimson: { primary: '248, 113, 113', secondary: '251, 146, 60' },
+  amber: { primary: '251, 191, 36', secondary: '249, 115, 22' },
+  rose: { primary: '244, 114, 182', secondary: '232, 121, 249' },
+  cyan: { primary: '34, 211, 238', secondary: '56, 189, 248' },
+  nord: { primary: '136, 192, 208', secondary: '129, 161, 193' },
+  midnight: { primary: '167, 139, 250', secondary: '96, 165, 250' },
+  paper: { primary: '180, 116, 66', secondary: '120, 138, 111' },
+  mono: { primary: '220, 220, 230', secondary: '150, 155, 170' },
 };
 
 export function ParticleField({
