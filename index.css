@@ -228,3 +228,35 @@ button,input,textarea{transition:background-color .18s ease,border-color .18s ea
 button:active{transform:scale(.975)}
 :focus-visible{outline:2px solid var(--accent-primary);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* NamelessAI theme engine — selected by the saved data-accent preference. */
+:root { --theme-bg:#08090c; --theme-panel:#0d0f15; --theme-surface:#151720; --theme-text:#f2f4f8; --theme-muted:#a1a1aa; }
+[data-accent="violet"] { --theme-bg:#08090c; --theme-panel:#0d0f15; --theme-surface:#151720; --accent-primary:#7c6cf6; --accent-secondary:#5b8def; --accent-glow:rgba(124,108,246,.25); }
+[data-accent="sapphire"] { --theme-bg:#07111f; --theme-panel:#0b1728; --theme-surface:#102238; --accent-primary:#5b8def; --accent-secondary:#38bdf8; --accent-glow:rgba(91,141,239,.25); }
+[data-accent="ice"] { --theme-bg:#0b1420; --theme-panel:#111e2d; --theme-surface:#1a2a3c; --accent-primary:#93c5fd; --accent-secondary:#c4b5fd; --accent-glow:rgba(147,197,253,.24); }
+[data-accent="emerald"] { --theme-bg:#071713; --theme-panel:#0c211b; --theme-surface:#123027; --accent-primary:#34d399; --accent-secondary:#2dd4bf; --accent-glow:rgba(52,211,153,.24); }
+[data-accent="crimson"] { --theme-bg:#190b0d; --theme-panel:#251114; --theme-surface:#35191d; --accent-primary:#f87171; --accent-secondary:#fb923c; --accent-glow:rgba(248,113,113,.24); }
+[data-accent="amber"] { --theme-bg:#191307; --theme-panel:#241b0c; --theme-surface:#352711; --accent-primary:#fbbf24; --accent-secondary:#f97316; --accent-glow:rgba(251,191,36,.23); }
+[data-accent="rose"] { --theme-bg:#190d18; --theme-panel:#251326; --theme-surface:#351b37; --accent-primary:#f472b6; --accent-secondary:#e879f9; --accent-glow:rgba(244,114,182,.24); }
+[data-accent="cyan"] { --theme-bg:#07171b; --theme-panel:#0c2027; --theme-surface:#12313a; --accent-primary:#22d3ee; --accent-secondary:#38bdf8; --accent-glow:rgba(34,211,238,.23); }
+[data-accent="nord"] { --theme-bg:#101820; --theme-panel:#18232e; --theme-surface:#243442; --accent-primary:#88c0d0; --accent-secondary:#81a1c1; --accent-glow:rgba(136,192,208,.22); }
+[data-accent="midnight"] { --theme-bg:#0b0b1b; --theme-panel:#13132a; --theme-surface:#1d1d3b; --accent-primary:#a78bfa; --accent-secondary:#60a5fa; --accent-glow:rgba(167,139,250,.25); }
+[data-accent="paper"] { --theme-bg:#eeeae1; --theme-panel:#f8f5ed; --theme-surface:#e5dfd2; --theme-text:#242321; --theme-muted:#625d55; --accent-primary:#b47442; --accent-secondary:#788a6f; --accent-glow:rgba(180,116,66,.18); }
+[data-accent="mono"] { --theme-bg:#090909; --theme-panel:#141414; --theme-surface:#202020; --accent-primary:#d4d4d8; --accent-secondary:#a1a1aa; --accent-glow:rgba(212,212,216,.18); }
+
+html, body, #root { background-color:var(--theme-bg); color:var(--theme-text); }
+#root [class*="bg-[#08090C]"] { background-color:var(--theme-bg)!important; }
+#root [class*="bg-[#0B0C10]"], #root [class*="bg-[#101116]"] { background-color:var(--theme-panel)!important; }
+#root [class*="bg-[#151720]"] { background-color:var(--theme-surface)!important; }
+#root [class*="bg-[#7C6CF6]"] { background-color:var(--accent-primary)!important; }
+#root [class*="border-[#7C6CF6]"] { border-color:var(--accent-primary)!important; }
+#root [class*="text-[#7C6CF6]"] { color:var(--accent-primary)!important; }
+html[data-accent="paper"] #root { color:#242321; }
+html[data-accent="paper"] #root .text-white { color:#242321!important; }
+html[data-accent="paper"] #root .text-zinc-100, html[data-accent="paper"] #root .text-zinc-200 { color:#35332f!important; }
+html[data-accent="paper"] #root .text-zinc-300, html[data-accent="paper"] #root .text-zinc-400 { color:#625d55!important; }
+html[data-accent="paper"] #root [class*="border-white/"] { border-color:rgba(35,32,27,.13)!important; }
+
+@keyframes responseCompleteFlash { 0%{opacity:0;transform:scale(.92)} 18%{opacity:.85} 100%{opacity:0;transform:scale(1.08)} }
+.response-complete-flash { animation:responseCompleteFlash 1.15s cubic-bezier(.16,1,.3,1) both; background:radial-gradient(ellipse 54% 48% at 50% 46%,var(--accent-glow) 0%,transparent 72%); filter:blur(8px); pointer-events:none; }
