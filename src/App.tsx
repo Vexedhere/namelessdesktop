@@ -812,7 +812,7 @@ export default function App() {
       )}
 
       {responsePulse && (
-        <div aria-hidden="true" className="response-complete-flash fixed inset-0 z-[5]" />
+        <div aria-hidden="true" className="response-complete-flash fixed inset-0 z-[15]" />
       )}
 
       {/* Left Sidebar Navigation */}
