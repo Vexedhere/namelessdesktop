@@ -1,0 +1,44 @@
+name: Build NamelessAI Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "main.ts"
+      - "preload.ts"
+      - "package.json"
+      - "electron-builder.yml"
+      - "tsconfig.electron.json"
+      - "vite.config.ts"
+      - ".github/workflows/build-desktop.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build renderer and Electron main process
+        run: npm run build
+      - name: Package Windows installer and portable ZIP
+        run: npx electron-builder --config electron-builder.yml --win nsis zip --x64
+      - name: Upload Windows builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: NamelessAI-Windows-Build
+          path: |
+            release/NamelessAI-Setup.exe
+            release/NamelessAI-Desktop.zip
+          if-no-files-found: error
+          retention-days: 30
