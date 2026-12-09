@@ -458,7 +458,7 @@ export function SettingsModal({
                   </div>
                   <div className="border-t border-white/[0.07] pt-4">
                   <label className="block text-xs font-medium text-zinc-300">
-                    Accent Lighting
+                    Workspace Theme
                   </label>
                   <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                     {(
