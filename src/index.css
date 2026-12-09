@@ -279,3 +279,13 @@ html[data-accent="paper"] #root [class*="border-white/"] { border-color:rgba(35,
   45% { opacity: .8; }
   100% { opacity: 0; transform: translateY(4px) scale(1.01); }
 }
+
+/* Smoothly interpolate theme changes without slowing message rendering. */
+#root, #root aside, #root header,
+#root [class*="bg-[#0B0C10]"], #root [class*="bg-[#101116]"],
+#root [class*="bg-[#151720]"], #root [class*="bg-[#141620]"] {
+  transition: background-color 260ms ease, border-color 220ms ease, color 220ms ease;
+}
+#root [class*="bg-[#141620]"] { background-color:var(--theme-surface); }
+html[data-accent="paper"] #root [class*="bg-[#0C0D12]"],
+html[data-accent="paper"] #root [class*="bg-[#11131a]"] { background-color:#f8f5ed!important; }
