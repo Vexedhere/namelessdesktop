@@ -180,6 +180,8 @@ export default function App() {
   const [composerText, setComposerText] = useState('');
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
+  const [responseFlash, setResponseFlash] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
   const [stormTrigger, setStormTrigger] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsTab, setSettingsTab] = useState<
@@ -606,6 +608,13 @@ export default function App() {
               // Ignore malformed SSE fragment
             }
           }
+        }
+
+        if (accumulatedText.trim()) {
+          setResponseFlash(true);
+          setToastMessage(`${settings.assistantName} has finished responding`);
+          window.setTimeout(() => setResponseFlash(false), 1500);
+          window.setTimeout(() => setToastMessage(''), 3600);
         }
 
         // Notify if unfocused and enabled
