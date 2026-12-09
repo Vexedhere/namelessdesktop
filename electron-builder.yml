@@ -9,7 +9,7 @@ files:
   - assets/**/*
   - package.json
 extraResources:
-  - from: ../dist
+  - from: renderer-dist
     to: web
     filter:
       - "**/*"
