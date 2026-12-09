@@ -44,6 +44,7 @@ import { MarkdownRenderer } from './components/MarkdownRenderer';
 import { PermissionCard } from './components/PermissionCard';
 import { VoiceMode } from './components/VoiceMode';
 import { SettingsModal } from './components/SettingsModal';
+import { ToastStack, type ToastNotice } from './components/ToastStack';
 import {
   executeApprovedToolAction,
   isElectronRuntime,
@@ -183,6 +184,8 @@ export default function App() {
   const [responseFlash, setResponseFlash] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [stormTrigger, setStormTrigger] = useState(0);
+  const [responsePulse, setResponsePulse] = useState(false);
+  const [toast, setToast] = useState<ToastNotice | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsTab, setSettingsTab] = useState<
     'general' | 'about' | 'usage' | 'permissions'
@@ -655,6 +658,19 @@ export default function App() {
       } finally {
         setIsStreaming(false);
         abortControllerRef.current = null;
+        if (!controller.signal.aborted && accumulatedText.trim()) {
+          if (settings.responseStormEnabled && settings.particlesEnabled) {
+            setStormTrigger((n) => n + 1);
+          }
+          setResponsePulse(true);
+          window.setTimeout(() => setResponsePulse(false), 1250);
+          setToast({
+            id: Date.now(),
+            title: 'Response ready',
+            body: `${settings.assistantName} finished answering your message.`,
+            kind: 'success',
+          });
+        }
       }
     },
     [
@@ -800,6 +816,10 @@ export default function App() {
               'radial-gradient(60% 100% at 50% 0%, var(--accent-glow) 0%, transparent 100%)',
           }}
         />
+      )}
+
+      {responsePulse && (
+        <div aria-hidden="true" className="response-complete-flash fixed inset-0 z-[5]" />
       )}
 
       {/* Left Sidebar Navigation */}
@@ -1350,6 +1370,8 @@ export default function App() {
           </div>
         )}
       </div>
+
+      <ToastStack toast={toast} onDismiss={() => setToast(null)} />
 
       {/* Full Settings Modal */}
       <SettingsModal
