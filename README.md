@@ -46,7 +46,7 @@ npm run dist:win
 
 Artifacts are written to `release/`:
 - `NamelessAI-Setup.exe` — Windows installer
-- `NamelessAI-Desktop.zip` — portable Windows build
+- `NamelessAI-<version>-win.zip` — portable Windows build
 
 ## UI features
 
