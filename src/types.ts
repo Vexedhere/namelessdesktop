@@ -183,7 +183,7 @@ declare global {
 }
 
 export const APP_VERSION = '1.0.0';
-export const APP_ICON_PATH = '/src/assets/images/namelessai_app_icon_1796823789659.jpg';
+export const APP_ICON_PATH = '/src/assets/namelessai-mark.svg';
 
 export const ALLOWLISTED_APP_META: Record<
   AllowlistedAppId,
