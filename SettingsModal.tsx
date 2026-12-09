@@ -460,12 +460,21 @@ export function SettingsModal({
                   <label className="block text-xs font-medium text-zinc-300">
                     Accent Lighting
                   </label>
-                  <div className="mt-2 grid grid-cols-3 gap-2.5">
+                  <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                     {(
                       [
-                        { id: 'violet', name: 'Electric Violet', swatch: '#7C6CF6' },
-                        { id: 'sapphire', name: 'Sapphire Blue', swatch: '#5B8DEF' },
+                        { id: 'violet', name: 'Obsidian Violet', swatch: '#7C6CF6' },
+                        { id: 'sapphire', name: 'Deep Space', swatch: '#5B8DEF' },
                         { id: 'ice', name: 'Glacial Ice', swatch: '#93C5FD' },
+                        { id: 'emerald', name: 'Emerald', swatch: '#34D399' },
+                        { id: 'crimson', name: 'Crimson', swatch: '#F87171' },
+                        { id: 'amber', name: 'Solar Amber', swatch: '#FBBF24' },
+                        { id: 'rose', name: 'Nebula Rose', swatch: '#F472B6' },
+                        { id: 'cyan', name: 'Cyber Cyan', swatch: '#22D3EE' },
+                        { id: 'nord', name: 'Nord Frost', swatch: '#88C0D0' },
+                        { id: 'midnight', name: 'Midnight', swatch: '#A78BFA' },
+                        { id: 'paper', name: 'Warm Paper', swatch: '#B47442' },
+                        { id: 'mono', name: 'Monochrome', swatch: '#D4D4D8' },
                       ] as Array<{ id: AccentTheme; name: string; swatch: string }>
                     ).map((theme) => (
                       <button
@@ -504,7 +513,7 @@ export function SettingsModal({
                   />
                   <ToggleRow
                     label="Response Energy Wave"
-                    description="Trigger a brief radial particle wave when NamelessAI begins answering."
+                    description="Create a soft energy ripple when NamelessAI finishes a response."
                     checked={settings.responseStormEnabled}
                     onChange={(v) => onUpdateSettings({ responseStormEnabled: v })}
                   />
