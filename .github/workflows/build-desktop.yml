@@ -38,7 +38,7 @@ jobs:
         with:
           name: NamelessAI-Windows-Build
           path: |
-            release/NamelessAI-Setup.exe
-            release/NamelessAI-Desktop.zip
+            release/*.exe
+            release/*.zip
           if-no-files-found: error
           retention-days: 30
