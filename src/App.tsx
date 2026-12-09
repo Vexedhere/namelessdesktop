@@ -184,6 +184,7 @@ export default function App() {
   const [stormTrigger, setStormTrigger] = useState(0);
   const [responsePulse, setResponsePulse] = useState(false);
   const [toast, setToast] = useState<ToastNotice | null>(null);
+  const dismissToast = useCallback(() => setToast(null), []);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsTab, setSettingsTab] = useState<
     'general' | 'about' | 'usage' | 'permissions'
@@ -645,6 +646,7 @@ export default function App() {
                 : conv
             )
           );
+          setToast({ id: Date.now(), title: 'Connection interrupted', body: message, kind: 'error' });
         }
       } finally {
         setIsStreaming(false);
@@ -1362,7 +1364,7 @@ export default function App() {
         )}
       </div>
 
-      <ToastStack toast={toast} onDismiss={() => setToast(null)} />
+      <ToastStack toast={toast} onDismiss={dismissToast} />
 
       {/* Full Settings Modal */}
       <SettingsModal
