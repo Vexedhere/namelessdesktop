@@ -1,29 +1,63 @@
-# NamelessAI Desktop (Windows 10 / 11)
+# NamelessAI Desktop
 
-Secure Electron desktop shell for **NamelessAI** by **Nameless Labs**.
+A Windows 10/11 Electron desktop assistant by Nameless Labs, powered by a Vite + React renderer.
 
-## Security Architecture
-- `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`
-- Strictly validated `preload.ts` bridge (`window.namelessDesktop`)
-- Allowlisted Windows launcher (`explorer.exe`, `chrome.exe`, `notepad.exe`, `calc.exe`, `code.exe`) via `execFile` with `shell: false`
-- Explicit user permission prompts before opening any app, reading any selected file, saving any file, or exporting a PDF
+## Project structure
 
-## Build Windows Installer (`NamelessAI-Setup.exe`) & Portable ZIP (`NamelessAI-Desktop.zip`)
+```text
+namelessdesktop/
+├── src/
+│   ├── components/       # Chat, voice, settings, particles, notifications
+│   ├── lib/              # Desktop bridge and renderer utilities
+│   ├── assets/           # Renderer assets
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── index.css
+│   └── types.ts
+├── assets/               # Electron installer icons and desktop assets
+├── main.ts               # Electron main process
+├── preload.ts            # Isolated, allowlisted IPC bridge
+├── vite.config.ts
+├── tsconfig.json
+├── tsconfig.electron.json
+├── electron-builder.yml
+└── package.json
+```
 
-1. From the repository root, build the web UI:
-   ```bash
-   npm install
-   npm run build
-   ```
-2. Build the Windows desktop binaries:
-   ```bash
-   cd desktop
-   npm install
-   npm run dist:win
-   ```
-3. Outputs are generated in `desktop/release/`:
-   - `NamelessAI-Setup.exe` (NSIS installer for Windows 10/11)
-   - `NamelessAI-Desktop.zip` (Portable distribution)
+## Run locally
 
-## Automated GitHub Actions Release
-Push a version tag (e.g. `git tag v1.0.0 && git push origin v1.0.0`) or trigger `.github/workflows/build-desktop.yml` manually in GitHub Actions to compile on `windows-latest` and automatically upload `NamelessAI-Setup.exe` and `NamelessAI-Desktop.zip` to GitHub Releases.
+```bash
+npm install
+npm run dev
+```
+
+For the native Electron shell:
+
+```bash
+npm run start
+```
+
+## Build Windows installer and portable ZIP
+
+```bash
+npm install
+npm run dist:win
+```
+
+Artifacts are written to `release/`:
+- `NamelessAI-Setup.exe` — Windows installer
+- `NamelessAI-Desktop.zip` — portable Windows build
+
+## UI features
+
+- 12 selectable themes, saved with the user's settings
+- Ambient particles with optional cursor response
+- Completion lighting pulse and animated in-app notifications
+- Chat, voice orb, streaming responses, file attachments, and permission cards
+
+## Security
+
+- Electron context isolation and a narrow preload bridge
+- Native app launching remains allowlisted
+- File reads, saves, and PDF creation require explicit user approval
+- Renderer does not receive direct Node.js access
