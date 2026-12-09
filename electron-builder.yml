@@ -39,5 +39,5 @@ zip:
 publish:
   provider: github
   owner: Vexedhere
-  repo: namelessai
+  repo: namelessdesktop
   releaseType: release
