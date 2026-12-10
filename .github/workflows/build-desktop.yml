@@ -1,13 +1,15 @@
-name: Build NamelessAI Desktop
+name: Build NamelessAI for Windows
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ["v*"]
     paths:
       - "src/**"
       - "main.ts"
       - "preload.ts"
+      - "server.ts"
       - "package.json"
       - "electron-builder.yml"
       - "tsconfig.electron.json"
@@ -15,7 +17,11 @@ on:
       - ".github/workflows/build-desktop.yml"
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: windows-desktop-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   windows-build:
@@ -23,22 +29,45 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
+
       - name: Build renderer and Electron main process
         run: npm run build
+
       - name: Package Windows installer and portable ZIP
         run: npx electron-builder --config electron-builder.yml --win nsis zip --x64 --publish never
+
+      - name: Verify build outputs
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem release -Filter "*.exe" -ErrorAction SilentlyContinue
+          $portable = Get-ChildItem release -Filter "*.zip" -ErrorAction SilentlyContinue
+          if (-not $installer) { throw "Windows installer was not created." }
+          if (-not $portable) { throw "Portable ZIP was not created." }
+          Get-ChildItem release
+
       - name: Upload Windows builds
         uses: actions/upload-artifact@v4
         with:
-          name: NamelessAI-Windows-Build
+          name: NamelessAI-Windows
           path: |
             release/*.exe
             release/*.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/*.exe
+            release/*.zip
