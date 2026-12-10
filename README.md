@@ -1,42 +1,29 @@
 # NamelessAI Desktop
 
-A native Windows desktop assistant from Nameless Labs. Built with Electron, React, Vite and TypeScript.
+A native Windows desktop assistant from Nameless Labs, built with Electron, React, Vite and TypeScript.
 
-## Windows downloads
+## Download for Windows
 
-Every successful Windows build is attached to the GitHub Actions run as **NamelessAI-Windows**.
+**Use GitHub Releases, not the Actions artifact download.** Release assets are direct downloadable files and do not require downloading the Actions artifact archive.
 
-1. Open the repository's **Actions** tab.
-2. Select **Build NamelessAI for Windows**.
-3. Open the latest successful run.
-4. Download the **NamelessAI-Windows** artifact and extract it.
-5. Run `NamelessAI-Setup.exe` to install, or use the portable ZIP.
+- **[Download the latest Windows installer (.exe)](https://github.com/Vexedhere/namelessdesktop/releases/download/desktop-latest/NamelessAI-Setup.exe)**
+- **[Download the latest portable ZIP](https://github.com/Vexedhere/namelessdesktop/releases/download/desktop-latest/NamelessAI-Desktop.zip)**
+- [Browse all releases](https://github.com/Vexedhere/namelessdesktop/releases)
 
-To publish a permanent version under **Releases**, create and push a version tag:
+Every successful build from `main` refreshes the stable `desktop-latest` release. Version tags such as `v1.1.0` create separate permanent releases.
 
-```bash
-git tag v1.1.0
-git push origin v1.1.0
-```
-
-The workflow builds both a Windows installer and portable ZIP, then attaches them to the GitHub Release.
+The installer and portable ZIP are complete Electron applications, so they are expected to be substantially larger than a few MB. The old Actions artifacts were approximately 219–226 MB each; that is why the download estimate was high. This change removes the extra Actions-artifact upload and makes the EXE/ZIP available as release assets instead. Actual download speed still depends on GitHub delivery and your connection.
 
 ## Run from source
 
-Requirements: Node.js 22+ and Windows 10/11 (recommended for native desktop actions).
+Requirements: Node.js 22+ and Windows 10/11.
 
 ```bash
 npm install
 npm run dev
 ```
 
-The Electron desktop shell:
-
-```bash
-npm run start
-```
-
-Build Windows packages locally on Windows:
+Build the Electron app locally on Windows:
 
 ```bash
 npm run dist:win
@@ -53,8 +40,6 @@ Output files are written to `release/`.
 - 15 appearance themes, ambient particle effects and response-completion lighting
 - Desktop notifications, usage display, chat history and configurable assistant settings
 - System-tray support and persistent window preferences
-
-Only keep features enabled when their required permissions and API configuration are available. The desktop shell does not grant the model unrestricted access to the computer.
 
 ## Project layout
 
