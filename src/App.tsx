@@ -23,6 +23,7 @@ import {
   Settings,
   Square,
   Trash2,
+  Timer,
   X,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -43,6 +44,7 @@ import { ParticleField } from './components/ParticleField';
 import { MarkdownRenderer } from './components/MarkdownRenderer';
 import { PermissionCard } from './components/PermissionCard';
 import { VoiceMode } from './components/VoiceMode';
+import { FocusSprint } from './components/FocusSprint';
 import { SettingsModal } from './components/SettingsModal';
 import { ToastStack, type ToastNotice } from './components/ToastStack';
 import {
@@ -187,6 +189,7 @@ export default function App() {
   const [toast, setToast] = useState<ToastNotice | null>(null);
   const dismissToast = useCallback(() => setToast(null), []);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [focusOpen, setFocusOpen] = useState(false);
   const [settingsTab, setSettingsTab] = useState<
     'general' | 'about' | 'usage' | 'permissions'
   >('general');
@@ -1006,6 +1009,16 @@ export default function App() {
               <span>{viewMode === 'voice' ? 'Chat View' : 'Voice Mode'}</span>
             </button>
 
+            <button
+              type="button"
+              onClick={() => setFocusOpen(true)}
+              title="Open Focus Sprint"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#101116] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-violet-400/40 hover:bg-violet-500/10 hover:text-white whitespace-nowrap"
+            >
+              <Timer className="h-3.5 w-3.5 text-violet-300" />
+              <span>Focus Sprint</span>
+            </button>
+
             {isElectron && (
               <div className="ml-2 flex items-center gap-1 border-l border-white/[0.08] pl-2">
                 <button
@@ -1365,6 +1378,7 @@ export default function App() {
         )}
       </div>
 
+      <FocusSprint isOpen={focusOpen} onClose={() => setFocusOpen(false)} />
       <ToastStack toast={toast} onDismiss={dismissToast} />
 
       {/* Full Settings Modal */}
