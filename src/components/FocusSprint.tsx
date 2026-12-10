@@ -29,15 +29,7 @@ export function FocusSprint({ isOpen, onClose }: FocusSprintProps) {
   useEffect(() => {
     if (!isOpen || !running) return;
     const timer = window.setInterval(() => {
-      setRemaining((current) => {
-        if (current <= 1) {
-          window.clearInterval(timer);
-          setRunning(false);
-          setCompleted(true);
-          return 0;
-        }
-        return current - 1;
-      });
+      setRemaining((current) => Math.max(0, current - 1));
     }, 1000);
     return () => window.clearInterval(timer);
   }, [isOpen, running]);
@@ -46,6 +38,13 @@ export function FocusSprint({ isOpen, onClose }: FocusSprintProps) {
     () => 1 - remaining / DURATION[mode],
     [remaining, mode]
   );
+
+  useEffect(() => {
+    if (running && remaining === 0) {
+      setRunning(false);
+      setCompleted(true);
+    }
+  }, [remaining, running]);
 
   const switchMode = (next: SprintMode) => {
     setMode(next);
