@@ -38,6 +38,7 @@ Output files are written to `release/`.
 - Save generated files and export formatted PDF documents
 - Permission-gated launch of supported Windows apps
 - 15 appearance themes, ambient particle effects and response-completion lighting
+- Built-in 25-minute focus sprints and 5-minute breaks
 - Desktop notifications, usage display, chat history and configurable assistant settings
 - System-tray support and persistent window preferences
 
